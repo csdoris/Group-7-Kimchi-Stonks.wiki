@@ -11,6 +11,10 @@ To do this:
 3. Clone the repository using HTTPS or SSH (e.g `git clone https://github.com/{YOUR GITHUB USERNAME}/Group-7-Lilac-Lion.git`)
 4. Create a branch to work on (e.g. `git checkout -b {YOUR BRANCH NAME}`)
 
+## Branch Names
+
+Branch names should match the GitHub Issue number corresponding to it (e.g. 123).
+
 
 
 
