@@ -33,7 +33,7 @@ Followed by:
 
 Followed by:
 
-- **Function/Element/Component/Item **(a.k.a what needs to be added, removed, or modified)
+- **Function/Element/Component/Item** (a.k.a what needs to be added, removed, or modified)
 
 Followed by: (DEPENDENT ON TAG)
 
