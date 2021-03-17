@@ -8,9 +8,11 @@ A well defined GitHub Issue, can help other contributors easily understand what 
 
 **Description**: A stocks dashboard needs to be added to the frontend using d3.js, to show the fluctuation of the current stock.
 
+**Assignee**: {YOUR GITHUB ACCOUNT}
+
 **Labels**: FRONTEND
 
-**Assignee**: {YOUR GITHUB ACCOUNT}
+**Project**: Kimchi Stonks
 
 
 ### Issue Title
@@ -47,4 +49,8 @@ The description of the issue should be written in full sentences and needs to in
 ### Issue Labels
 
 Make sure to **all relevant labels** to your issue, this is to help identify what parts of the application each issue is related to.
+
+### Issue Project
+
+Make sure to add the issue to the **Kimchi Stonks** project.
 
