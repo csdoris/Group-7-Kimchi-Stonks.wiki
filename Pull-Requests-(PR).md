@@ -6,21 +6,24 @@ For this project we will also be using a Squash & Merge approach, to make the hi
 
 Once you have a implemented and issue and committed to you forked branch you are good to make a PR. To create a PR:
 
-1. Click on the **Pull Request** button beside the **Compare** button.
+1. Make sure your branch is not behind the origin main branch.
 
-2. Make sure the correct repositories and branches are selected. (Usually the default is correct.)
+2. Click on the **Pull Request** button beside the **Compare** button.
 
-3. Name the PR the name of the GitHub Issue (e.g. [FEAT] Add Stocks Dashboard to FRONTEND).
+3. Make sure the correct repositories and branches are selected. (Usually the default is correct.)
 
-4. Create the PR.
+4. Name the PR the name of the GitHub Issue (e.g. [FEAT] Add Stocks Dashboard to FRONTEND).
 
-5. Wait for CI/CD checks to complete, if a check fails close the PR and fix the issue.
+5. Create the PR.
 
-6. If all checks pass, add all contributors to review your PR.
+6. Wait for CI/CD checks to complete, if a check fails close the PR and fix the issue.
 
-7. Link the PR to the corresponding GitHub Issue.
+7. If all checks pass, add all contributors to review your PR.
+
+8. Link the PR to the corresponding GitHub Issue.
 
 ## Merging a pull request (PR)
 
 If at least one contributor has approved your PR, then you can Squash & Merge the PR onto the original repository main branch.
+
 
