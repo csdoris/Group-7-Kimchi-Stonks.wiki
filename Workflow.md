@@ -8,7 +8,7 @@ To do this:
 
 1. Click the **Fork** button on the top right hand corner of the repository
 2. From the command line navigate to a directory where you want your local repository to sit
-3. Clone the repository using HTTPS or SSH (e.g `git clone https://github.com/{YOUR GITHUB USERNAME}/Group-7-Lilac-Lion.git`)
+3. Clone the repository using HTTPS or SSH (e.g `git clone https://github.com/{YOUR GITHUB USERNAME}/Group-7-Kimchi-Stonks.git`)
 4. Create a branch to work on (e.g. `git checkout -b {YOUR BRANCH NAME}`)
 
 ## Branch Names
