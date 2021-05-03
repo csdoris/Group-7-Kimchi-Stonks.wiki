@@ -234,7 +234,7 @@ Endpoint: `/dashboard/time-series/intraday/:symbol`\
 Method: `GET`
 
 Response body:\
-See Time Series: Response Format\
+See [Time Series: Response Format](/csdoris/Group-7-Kimchi-Stonks/wiki/API-Endpoints#time-series-response-format)\
 `metadata.interval`: `30min`\
 `data.xAxis`: values `09:30`, `10:00`, ..., `15:30`
 
@@ -291,7 +291,7 @@ Endpoint: `/dashboard/time-series/daily/:symbol`\
 Method: `GET`
 
 Response body:\
-See Time Series: Response Format\
+See [Time Series: Response Format](/csdoris/Group-7-Kimchi-Stonks/wiki/API-Endpoints#time-series-response-format)\
 `metadata.interval`: `Daily`\
 `data.xAxis`: values `Mon`, `Tue`, `Wed`, `Thu`, `Fri`
 
@@ -363,7 +363,7 @@ Endpoint: `/dashboard/time-series/monthly/:symbol`\
 Method: `GET`
 
 Response body:\
-See Time Series: Response Format\
+See [Time Series: Response Format](/csdoris/Group-7-Kimchi-Stonks/wiki/API-Endpoints#time-series-response-format)\
 `metadata.interval`: `Monthly`\
 `data.xAxis`: values `Jan`, `Feb`, ..., `Dec`
 
@@ -420,7 +420,7 @@ Endpoint: `/dashboard/time-series/yearly/:symbol`\
 Method: `GET`
 
 Response body:\
-See Time Series: Response Format\
+See [Time Series: Response Format](/csdoris/Group-7-Kimchi-Stonks/wiki/API-Endpoints#time-series-response-format)\
 `metadata.interval`: `Yearly`\
 `data.xAxis`: values `2020`, `2021`, etc.
 
