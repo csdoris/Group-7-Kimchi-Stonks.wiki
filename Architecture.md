@@ -1,5 +1,5 @@
 ## Technology Stack
 
-- **MySQL** (Relational Database)
+- **MongoDB** (NoSQL Database)
 - **Node** & **Express** (Backend)
 - **React** (Frontend)
