@@ -5,13 +5,10 @@
 <a name="authentication"></a>
 # Authentication
 
-## Login
-Search for stocks that match a keyword.\
-Endpoint: `/dashboard/search`\
-Method: `GET`
-
-Query parameters:\
-`keyword`: search keyword
+## Register
+Register user in the database.\
+Endpoint: `/auth/register`\
+Method: `POST`
 
 Response body:
 | Property  | Type      | Description |
@@ -55,7 +52,7 @@ Response:
 }
 ```
 
-## Register
+## Login
 Search for stocks that match a keyword.\
 Endpoint: `/dashboard/search`\
 Method: `GET`
