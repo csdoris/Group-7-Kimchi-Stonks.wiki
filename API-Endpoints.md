@@ -253,6 +253,86 @@ Response:
 <a name="user"></a>
 # User
 
+## Get User Information
+Get the information of the user that is currently signed in.\
+Endpoint: `/user/info`\
+Method: `GET`
+
+Request header:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| Authorization | `string`  | user token |
+
+Response body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| user      | `object`  | user information |
+
+``` json
+{
+  "user": {
+    "firstName": "",
+    "lastName": "",
+    "email": "",
+    "buyingPower": "",
+    "totalEquity": "",
+    "stocks": [],
+    "accessToken": {
+      "token": "",
+      "expiresIn": ""
+    }
+  }
+}
+```
+
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| firstName | `string`    | user first name |
+| lastName  | `string`    | user last name |
+| email     | `string`    | user email |
+| buyingPower  | `number`    | user buying power |
+| totalEquity  | `number`    | user total equity |
+| stocks   | `Stock[]`    | user stocks |
+| accessToken   | `object`    | user access token |
+
+
+Status codes:\
+`200 OK`: getting user information was successful
+`400 Bad Request`: could not find user with specific id.
+
+_Example_:\
+`GET /user/info`
+
+Request header:
+
+``` json
+{
+  "Authorization": "Bearer fhsD34FD&%234h*45fd&DShsa"
+}
+```
+
+Response:
+
+`200 OK`
+
+``` json
+{
+  "user": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@test.com",
+    "buyingPower": 0,
+    "totalEquity": 0,
+    "stocks": [],
+    "accessToken": {
+      "token": "fhsD34FD&%234h*45fd&DShsa",
+      "expiresIn": 3600
+    }
+  }
+}
+```
+
+
 
 <a name="dashboard"></a>
 # Dashboard
