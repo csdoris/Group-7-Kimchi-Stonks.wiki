@@ -1,3 +1,155 @@
+# Authentication
+
+## Login
+Search for stocks that match a keyword.\
+Endpoint: `/dashboard/search`\
+Method: `GET`
+
+Query parameters:\
+`keyword`: search keyword
+
+Response body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| matches   | `match[]` | array of matches |
+
+``` json
+match: {
+  "symbol": "",
+  "name": ""
+}
+```
+
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| symbol    | string    | matching stock symbol |
+| name      | string    | matching stock name |
+
+Status codes:\
+`200 OK`: all matches (if any) found and returned
+
+_Example_:\
+`GET /dashboard/search?keyword=AAP`
+
+Response:
+
+`200 OK`
+
+``` json
+{
+  "matches": [
+    {
+      "symbol": "AAP",
+      "name": "Advance Auto Parts, Inc."
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc."
+    }
+  ]
+}
+```
+
+## Register
+Search for stocks that match a keyword.\
+Endpoint: `/dashboard/search`\
+Method: `GET`
+
+Query parameters:\
+`keyword`: search keyword
+
+Response body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| matches   | `match[]` | array of matches |
+
+``` json
+match: {
+  "symbol": "",
+  "name": ""
+}
+```
+
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| symbol    | string    | matching stock symbol |
+| name      | string    | matching stock name |
+
+Status codes:\
+`200 OK`: all matches (if any) found and returned
+
+_Example_:\
+`GET /dashboard/search?keyword=AAP`
+
+Response:
+
+`200 OK`
+
+``` json
+{
+  "matches": [
+    {
+      "symbol": "AAP",
+      "name": "Advance Auto Parts, Inc."
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc."
+    }
+  ]
+}
+```
+
+## Auto Login
+Search for stocks that match a keyword.\
+Endpoint: `/dashboard/search`\
+Method: `GET`
+
+Query parameters:\
+`keyword`: search keyword
+
+Response body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| matches   | `match[]` | array of matches |
+
+``` json
+match: {
+  "symbol": "",
+  "name": ""
+}
+```
+
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| symbol    | string    | matching stock symbol |
+| name      | string    | matching stock name |
+
+Status codes:\
+`200 OK`: all matches (if any) found and returned
+
+_Example_:\
+`GET /dashboard/search?keyword=AAP`
+
+Response:
+
+`200 OK`
+
+``` json
+{
+  "matches": [
+    {
+      "symbol": "AAP",
+      "name": "Advance Auto Parts, Inc."
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc."
+    }
+  ]
+}
+```
+
 # Dashboard
 
 ## Search
