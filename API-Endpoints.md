@@ -56,7 +56,7 @@ Status codes:\
 `400 Bad Request`: creation of user failed (if email is already in use)
 
 _Example_:\
-`POST /user/register`
+`POST /auth/register`
 
 Request:
 
@@ -139,7 +139,7 @@ Status codes:\
 `400 Bad Request`: authentication of user failed (if email or password is incorrect)
 
 _Example_:\
-`POST /user/login`
+`POST /auth/login`
 
 Request:
 
@@ -219,7 +219,7 @@ Status codes:\
 `400 Bad Request`: auto authentication of user failed (if token is incorrect)
 
 _Example_:\
-`GET /user/auto-login`
+`GET /auth/auto-login`
 
 Request header:
 
@@ -251,9 +251,9 @@ Response:
 ```
 
 <a name="user"></a>
-# User
+# User/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-## Get User Information
+## Get User Information///////////////////////////////////////////////////////////////////////////////////////////////////////////
 Get the information of the user that is currently signed in.\
 Endpoint: `/user/info`\
 Method: `GET`
@@ -332,7 +332,101 @@ Response:
 }
 ```
 
+## Buy Stock////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+Buy a certain stock under a user's account.\
+Endpoint: `/user/buy`\
+Method: `POST`
 
+Request header:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| Authorization | `string`  | user token |
+
+Request body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| symbol    | `string`  | The symbol of the stock bought |
+| shares    | `Number`  | The number of shares bought |
+| stockPrice | `Number`  | The market price per share of stock |
+| totalSpent | `Number`  | The total money spent in this transaction |
+
+
+Response body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| user      | `object`  | user information |
+
+``` json
+{
+  "user": {
+    "firstName": "",
+    "lastName": "",
+    "email": "",
+    "buyingPower": "",
+    "totalEquity": "",
+    "stocks": [],
+    "accessToken": {
+      "token": "",
+      "expiresIn": ""
+    }
+  }
+}
+```
+
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| firstName | `string`    | user first name |
+| lastName  | `string`    | user last name |
+| email     | `string`    | user email |
+| buyingPower  | `number`    | user buying power |
+| totalEquity  | `number`    | user total equity |
+| stocks   | `Stock[]`    | user stocks |
+| accessToken   | `object`    | user access token |
+
+
+Status codes:\
+`200 OK`: purchase was successful
+`400 Bad Request`: User could not be found.
+`400 Bad Request`: Could not finish the purchase.
+`400 Bad Request`: Purchase exceeds buying power.
+
+_Example_:\
+`GET /user/buy`
+
+Request header:
+
+``` json
+{
+  "Authorization": "Bearer fhsD34FD&%234h*45fd&DShsa"
+}
+```
+
+Response:
+
+`200 OK`
+
+``` json
+{
+  "user": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@test.com",
+    "buyingPower": 0,
+    "totalEquity": 0,
+    "stocks": [{
+             shares:1
+             totalChange:"+0.00 (+0.00%)"
+             symbol:"SRL"
+             averagePrice:13.03
+             owner:6090dfa2cc548d09d8e54ae1
+     }],
+    "accessToken": {
+      "token": "fhsD34FD&%234h*45fd&DShsa",
+      "expiresIn": 3600
+    }
+  }
+}
+```
 
 <a name="dashboard"></a>
 # Dashboard
