@@ -10,28 +10,64 @@ Register user in the database.\
 Endpoint: `/auth/register`\
 Method: `POST`
 
+Request body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| firstName | `string`  | user firstName |
+| lastName  | `string`  | user first name |
+| email     | `string`  | user last name |
+| password  | `string`  | user password |
+
 Response body:
 | Property  | Type      | Description |
 | ----------| --------- | ----------- |
-| matches   | `match[]` | array of matches |
+| user      | `object`  | user information |
 
 ``` json
-match: {
-  "symbol": "",
-  "name": ""
+{
+  "user": {
+    "firstName": "",
+    "lastName": "",
+    "email": "",
+    "buyingPower": "",
+    "totalEquity": "",
+    "stocks": [],
+    "accessToken": {
+      "token": "",
+      "expiresIn": ""
+    }
+  }
 }
 ```
 
 | Property  | Type      | Description |
 | ----------| --------- | ----------- |
-| symbol    | string    | matching stock symbol |
-| name      | string    | matching stock name |
+| firstName | `string`    | user first name |
+| lastName  | `string`    | user last name |
+| email     | `string`    | user email |
+| buyingPower  | `number`    | user buying power |
+| totalEquity  | `number`    | user total equity |
+| stocks   | `Stock[]`    | user stocks |
+| accessToken   | `object`    | user access token |
+
 
 Status codes:\
-`200 OK`: all matches (if any) found and returned
+`201 OK`: creation of user was successful
+`400 Bad Request`: creation of user failed (if email is already in use)
 
 _Example_:\
-`GET /dashboard/search?keyword=AAP`
+`POST /user/register`
+
+Request:
+
+``` json
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@test.com",
+  "password": "password"
+}
+```
 
 Response:
 
@@ -39,16 +75,18 @@ Response:
 
 ``` json
 {
-  "matches": [
-    {
-      "symbol": "AAP",
-      "name": "Advance Auto Parts, Inc."
-    },
-    {
-      "symbol": "AAPL",
-      "name": "Apple Inc."
+  "user": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@test.com",
+    "buyingPower": 0,
+    "totalEquity": 0,
+    "stocks": [],
+    "accessToken": {
+      "token": "xSc3%fd$2dsGF*96HazFn@DSa",
+      "expiresIn": 3600
     }
-  ]
+  }
 }
 ```
 
