@@ -1,3 +1,8 @@
+- [Authentication](#authentication)
+- [User](#user)
+- [Dashboard](#dashboard)
+
+<a name="authentication"></a>
 # Authentication
 
 ## Login
@@ -150,6 +155,11 @@ Response:
 }
 ```
 
+<a name="user"></a>
+# User
+
+
+<a name="dashboard"></a>
 # Dashboard
 
 ## Search
