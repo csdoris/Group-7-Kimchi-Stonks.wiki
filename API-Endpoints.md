@@ -429,7 +429,7 @@ Response:
             "totalChange": "+0.00 (+0.00%)",
             "symbol": "SRL",
             "averagePrice": 10.00,
-            "owner': "6090dfa2cc548d09d8e54ae1"
+            "owner": "6090dfa2cc548d09d8e54ae1"
      }],
     "accessToken": {
       "token": "fhsD34FD&%234h*45fd&DShsa",
