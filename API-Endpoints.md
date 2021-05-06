@@ -438,6 +438,105 @@ Response:
   }
 }
 ```
+## Sell Stock////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+Sell a certain stock under a user's account.\
+Endpoint: `/user/sell`\
+Method: `POST`
+
+Request header:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| Authorization | `string`  | user token |
+
+Request body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| symbol    | `string`  | The symbol of the stock being sold |
+| sellingAmount    | `Number`  | The number of shares being sold |
+| stockPrice | `Number`  | The market price per share of stock |
+
+
+Response body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| user      | `object`  | user information |
+
+``` json
+{
+  "user": {
+    "firstName": "",
+    "lastName": "",
+    "email": "",
+    "buyingPower": "",
+    "totalEquity": "",
+    "stocks": [{
+            "shares": "",
+            "totalChange": "", 
+            "symbol": "",
+            "averagePrice": "",
+            "owner": ""
+     }],
+    "accessToken": {
+      "token": "",
+      "expiresIn": ""
+    }
+  }
+}
+```
+
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| firstName | `string`    | user first name |
+| lastName  | `string`    | user last name |
+| email     | `string`    | user email |
+| buyingPower  | `number`    | user buying power |
+| totalEquity  | `number`    | user total equity |
+| stocks   | `Stock[]`    | user stocks |
+| shares   | `number`    | number of shares user owns regarding that stock |
+| totalChange   | `string`    | the total price change and percentage gain/loss of the stock |
+| symbol    | `string`  | The symbol of the stock bought |
+| averagePrice    | `number`  | The average price of the user's stock purchase per share |
+| owner    | `string`  | the id of the owner of the shares. |
+| accessToken   | `object`    | user access token |
+
+
+Status codes:\
+`200 OK`: purchase was successful
+`400 Bad Request`: User could not be found.
+`400 Bad Request`: could not find stock.
+`400 Bad Request`: cannot sell more units than currently purchased.
+
+_Example_:\
+`GET /user/sell`
+
+Request header:
+
+``` json
+{
+  "Authorization": "Bearer fhsD34FD&%234h*45fd&DShsa"
+}
+```
+
+Response:
+
+`200 OK`
+
+``` json
+{
+  "user": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@test.com",
+    "buyingPower": 100.00,
+    "totalEquity": 0,
+    "stocks": [],
+    "accessToken": {
+      "token": "fhsD34FD&%234h*45fd&DShsa",
+      "expiresIn": 3600
+    }
+  }
+}
+```
 
 <a name="dashboard"></a>
 # Dashboard
