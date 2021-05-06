@@ -13,9 +13,9 @@ Method: `POST`
 Request body:
 | Property  | Type      | Description |
 | ----------| --------- | ----------- |
-| firstName | `string`  | user firstName |
-| lastName  | `string`  | user first name |
-| email     | `string`  | user last name |
+| firstName | `string`  | user first name |
+| lastName  | `string`  | user last name |
+| email     | `string`  | user email |
 | password  | `string`  | user password |
 
 Response body:
@@ -52,7 +52,7 @@ Response body:
 
 
 Status codes:\
-`201 OK`: creation of user was successful
+`201 Created`: creation of user was successful
 `400 Bad Request`: creation of user failed (if email is already in use)
 
 _Example_:\
@@ -71,7 +71,7 @@ Request:
 
 Response:
 
-`200 OK`
+`201 Created`
 
 ``` json
 {
@@ -91,35 +91,64 @@ Response:
 ```
 
 ## Login
-Search for stocks that match a keyword.\
-Endpoint: `/dashboard/search`\
-Method: `GET`
+Authenticate user using the database.\
+Endpoint: `/auth/login`\
+Method: `POST`
 
-Query parameters:\
-`keyword`: search keyword
+Request body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| email     | `string`  | user email |
+| password  | `string`  | user password |
 
 Response body:
 | Property  | Type      | Description |
 | ----------| --------- | ----------- |
-| matches   | `match[]` | array of matches |
+| user      | `object`  | user information |
 
 ``` json
-match: {
-  "symbol": "",
-  "name": ""
+{
+  "user": {
+    "firstName": "",
+    "lastName": "",
+    "email": "",
+    "buyingPower": "",
+    "totalEquity": "",
+    "stocks": [],
+    "accessToken": {
+      "token": "",
+      "expiresIn": ""
+    }
+  }
 }
 ```
 
 | Property  | Type      | Description |
 | ----------| --------- | ----------- |
-| symbol    | string    | matching stock symbol |
-| name      | string    | matching stock name |
+| firstName | `string`    | user first name |
+| lastName  | `string`    | user last name |
+| email     | `string`    | user email |
+| buyingPower  | `number`    | user buying power |
+| totalEquity  | `number`    | user total equity |
+| stocks   | `Stock[]`    | user stocks |
+| accessToken   | `object`    | user access token |
+
 
 Status codes:\
-`200 OK`: all matches (if any) found and returned
+`200 OK`: authentication of user was successful
+`400 Bad Request`: authentication of user failed (if email or password is incorrect)
 
 _Example_:\
-`GET /dashboard/search?keyword=AAP`
+`POST /user/login`
+
+Request:
+
+``` json
+{
+  "email": "john.smith@test.com",
+  "password": "password"
+}
+```
 
 Response:
 
@@ -127,49 +156,78 @@ Response:
 
 ``` json
 {
-  "matches": [
-    {
-      "symbol": "AAP",
-      "name": "Advance Auto Parts, Inc."
-    },
-    {
-      "symbol": "AAPL",
-      "name": "Apple Inc."
+  "user": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@test.com",
+    "buyingPower": 0,
+    "totalEquity": 0,
+    "stocks": [],
+    "accessToken": {
+      "token": "fhsD34FD&%234h*45fd&DShsa",
+      "expiresIn": 3600
     }
-  ]
+  }
 }
 ```
 
 ## Auto Login
-Search for stocks that match a keyword.\
-Endpoint: `/dashboard/search`\
+Authenticate user automatically using user token.\
+Endpoint: `/auth/auto-login`\
 Method: `GET`
 
-Query parameters:\
-`keyword`: search keyword
+Request header:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| Authorization | `string`  | user token |
 
 Response body:
 | Property  | Type      | Description |
 | ----------| --------- | ----------- |
-| matches   | `match[]` | array of matches |
+| user      | `object`  | user information |
 
 ``` json
-match: {
-  "symbol": "",
-  "name": ""
+{
+  "user": {
+    "firstName": "",
+    "lastName": "",
+    "email": "",
+    "buyingPower": "",
+    "totalEquity": "",
+    "stocks": [],
+    "accessToken": {
+      "token": "",
+      "expiresIn": ""
+    }
+  }
 }
 ```
 
 | Property  | Type      | Description |
 | ----------| --------- | ----------- |
-| symbol    | string    | matching stock symbol |
-| name      | string    | matching stock name |
+| firstName | `string`    | user first name |
+| lastName  | `string`    | user last name |
+| email     | `string`    | user email |
+| buyingPower  | `number`    | user buying power |
+| totalEquity  | `number`    | user total equity |
+| stocks   | `Stock[]`    | user stocks |
+| accessToken   | `object`    | user access token |
+
 
 Status codes:\
-`200 OK`: all matches (if any) found and returned
+`200 OK`: auto authentication of user was successful
+`400 Bad Request`: auto authentication of user failed (if token is incorrect)
 
 _Example_:\
-`GET /dashboard/search?keyword=AAP`
+`GET /user/auto-login`
+
+Request header:
+
+``` json
+{
+  "Authorization": "Bearer fhsD34FD&%234h*45fd&DShsa"
+}
+```
 
 Response:
 
@@ -177,16 +235,18 @@ Response:
 
 ``` json
 {
-  "matches": [
-    {
-      "symbol": "AAP",
-      "name": "Advance Auto Parts, Inc."
-    },
-    {
-      "symbol": "AAPL",
-      "name": "Apple Inc."
+  "user": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@test.com",
+    "buyingPower": 0,
+    "totalEquity": 0,
+    "stocks": [],
+    "accessToken": {
+      "token": "fhsD34FD&%234h*45fd&DShsa",
+      "expiresIn": 3600
     }
-  ]
+  }
 }
 ```
 
