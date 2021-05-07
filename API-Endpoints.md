@@ -251,9 +251,9 @@ Response:
 ```
 
 <a name="user"></a>
-# User/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+# User
 
-## Get User Information///////////////////////////////////////////////////////////////////////////////////////////////////////////
+## Get User Information
 Get the information of the user that is currently signed in.\
 Endpoint: `/user/info`\
 Method: `GET`
@@ -332,7 +332,7 @@ Response:
 }
 ```
 
-## Buy Stock////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+## Buy Stock
 Buy a certain stock under a user's account.\
 Endpoint: `/user/buy`\
 Method: `POST`
@@ -438,7 +438,7 @@ Response:
   }
 }
 ```
-## Sell Stock////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+## Sell Stock
 Sell a certain stock under a user's account.\
 Endpoint: `/user/sell`\
 Method: `POST`
@@ -508,6 +508,98 @@ Status codes:\
 
 _Example_:\
 `GET /user/sell`
+
+Request header:
+
+``` json
+{
+  "Authorization": "Bearer fhsD34FD&%234h*45fd&DShsa"
+}
+```
+
+Response:
+
+`200 OK`
+
+``` json
+{
+  "user": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@test.com",
+    "buyingPower": 100.00,
+    "totalEquity": 0,
+    "stocks": [],
+    "accessToken": {
+      "token": "fhsD34FD&%234h*45fd&DShsa",
+      "expiresIn": 3600
+    }
+  }
+}
+```
+## Add Buying Power
+Add onto user's current buying power.\
+Endpoint: `/user/add`\
+Method: `POST`
+
+Request header:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| Authorization | `string`  | user token |
+
+Request body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| amount    | `number`  | The amount of buying power added |
+
+
+
+Response body:
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| user      | `object`  | user information |
+
+``` json
+{
+  "user": {
+    "firstName": "",
+    "lastName": "",
+    "email": "",
+    "buyingPower": "",
+    "totalEquity": "",
+    "stocks": [{
+            "shares": "",
+            "totalChange": "", 
+            "symbol": "",
+            "averagePrice": "",
+            "owner": ""
+     }],
+    "accessToken": {
+      "token": "",
+      "expiresIn": ""
+    }
+  }
+}
+```
+
+| Property  | Type      | Description |
+| ----------| --------- | ----------- |
+| firstName | `string`    | user first name |
+| lastName  | `string`    | user last name |
+| email     | `string`    | user email |
+| buyingPower  | `number`    | user buying power |
+| totalEquity  | `number`    | user total equity |
+| stocks   | `Stock[]`    | user stocks |
+| accessToken   | `object`    | user access token |
+
+
+Status codes:\
+`200 OK`: purchase was successful
+`400 Bad Request`: User could not be found.
+`400 Bad Request`: cannot add negative value.
+
+_Example_:\
+`GET /user/add`
 
 Request header:
 
