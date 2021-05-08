@@ -1,1 +1,0 @@
-All the meeting minutes for this project have been recorded here.
